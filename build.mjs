@@ -14,7 +14,7 @@ const absolute=p=>new URL(p,base).href;
 const context={window:{}};vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(root,'content.js'),'utf8'),context);
 vm.runInContext(fs.readFileSync(path.join(root,'authored-posts.js'),'utf8'),context);
 const {POSTS,SITE}=context.window;
-POSTS.sort((a,b)=>(b.updated||b.date).localeCompare(a.updated||a.date));
+POSTS.sort((a,b)=>b.date.localeCompare(a.date));
 const cdata=s=>'<![CDATA['+s.replaceAll(']]>',']]]]><![CDATA[>')+']]>';
 const fullBody=p=>p.sections.map((s,i)=>`<section><h2 id="section-${i}">${escape(s.title)}</h2>${s.code?`<div class="code-block"><div class="code-top">${escape(s.code.lang)}</div><pre><code>${escape(s.code.text)}</code></pre></div>`:''}${s.html||''}</section>`).join('');
 for(const p of POSTS){const folder=path.join(root,'articles',p.id);fs.mkdirSync(folder,{recursive:true});const body=fullBody(p).replaceAll('src="media/', 'src="../../media/');const html=`<!doctype html>

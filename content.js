@@ -7,7 +7,7 @@ window.TOPICS=[
 {id:'notes',name:'思考随笔',en:'THINKING IN PUBLIC',icon:'pen',color:'var(--accent)',desc:'记录尚未完成的想法。关于学习、知识管理，以及作为工程师持续成长的思考。'}
 ];
 window.POSTS=[
-{id:'lakehouse',title:'从零构建现代数据湖仓：架构、选型与实践',desc:'从存储与计算的分离开始，理清 Iceberg、Spark 与 Trino 的协作边界，构建一个可演进的数据底座。',topic:'data',tags:['Iceberg','Spark','Lakehouse'],date:'2026-12-08',level:'进阶',related:['sql-performance','data-quality','flink-time'],sections:[
+{id:'lakehouse',title:'从零构建现代数据湖仓：架构、选型与实践',desc:'从存储与计算的分离开始，理清 Iceberg、Spark 与 Trino 的协作边界，构建一个可演进的数据底座。',topic:'data',tags:['Iceberg','Spark','Lakehouse'],date:'2024-05-17',level:'进阶',related:['sql-performance','data-quality','flink-time'],sections:[
 {title:'先定义问题，再选择技术',html:`<p>数据湖仓首先要解决的是<strong>多种计算引擎对同一份数据的可靠访问</strong>。对象存储负责持久化，表格式管理元数据与事务语义，计算引擎执行任务。把这三层分开，才能独立扩展，也才能看清故障发生在哪一层。</p><p>在选型前写下三个约束：数据的新鲜度要求、主要查询方式，以及团队愿意承担的运维复杂度。一个每天更新、以批量分析为主的小团队，不一定需要一套全天候运行的流式平台。</p><div class="callout"><b>设计起点</b>先记录每天的数据量、峰值写入速率、查询延迟目标和可接受的数据延迟。用可测量的需求替代“海量”“实时”等模糊表达。</div>`},
 {title:'把架构分成四个清晰的层',html:`<ol><li><strong>采集层：</strong>批量导入或 CDC 订阅，把源系统变更带入数据平台。</li><li><strong>存储与表层：</strong>对象存储保存文件，Iceberg 等表格式管理快照、schema 和文件清单。</li><li><strong>计算层：</strong>Spark 承担批量转换，Flink 处理流式事件，Trino 服务交互式分析。</li><li><strong>治理层：</strong>目录、权限、血缘、质量检查和成本归因共同支撑可信的数据使用。</li></ol><p>表格式的实际能力取决于引擎版本、catalog 实现及底层存储配置，必须在目标组合上验证。</p><table><thead><tr><th>层次</th><th>核心责任</th><th>优先观测</th></tr></thead><tbody><tr><td>存储</td><td>文件持久化</td><td>容量、请求次数</td></tr><tr><td>表格式</td><td>快照与元数据</td><td>小文件、提交冲突</td></tr><tr><td>计算</td><td>任务执行</td><td>扫描量、shuffle</td></tr><tr><td>治理</td><td>数据可信与可控</td><td>质量、权限、血缘</td></tr></tbody></table>`},
 {title:'建立最小可用的 Iceberg 表',code:{lang:'SQL · Spark + Iceberg',text:`-- 前提：已配置名为 lakehouse 的 Iceberg catalog
@@ -28,7 +28,7 @@ GROUP BY event_type;`},html:`<p>上面的 SQL 展示的是 Spark SQL 语法，�
 {title:'从能运行，走向可维护',html:`<p>湖仓最常见的问题来自小文件累积、元数据膨胀、分区策略不当和未经限制的扫描。建立维护任务时，要把文件合并、快照过期、孤儿文件清理分开考虑；清理前确认保留窗口和并发写入行为，避免误删仍在使用的文件。</p><ul><li>记录文件数量、平均文件大小与每天的增长趋势。</li><li>基于真实查询的过滤字段设计分区。</li><li>为 schema 变更设置兼容性检查和回滚路径。</li><li>在数据量扩大之前验证恢复流程，并记录恢复时间。</li></ul><p>合理的演进顺序是：<strong>一条可靠链路 → 可观测与质量约束 → 多引擎协作 → 成本优化</strong>。先让数据值得信任，再让它规模更大。</p>`},
 {title:'继续阅读与验证',html:`<p>本文是演示用架构笔记，不包含生产压测结论。实际部署请依据组件官方文档验证语法与兼容性。</p><ul><li><a href="https://iceberg.apache.org/docs/latest/" target="_blank" rel="noopener noreferrer">Apache Iceberg 官方文档</a></li><li><a href="https://spark.apache.org/docs/latest/" target="_blank" rel="noopener noreferrer">Apache Spark 官方文档</a></li><li><a href="https://trino.io/docs/current/connector/iceberg.html" target="_blank" rel="noopener noreferrer">Trino Iceberg connector</a></li></ul>`}
 ]},
-{id:'rag-engineering',title:'RAG 不止于检索：从原型到可用的知识助手',desc:'切分、召回、重排与评估。沿着一条完整的回答链路，理解可靠知识问答的工程细节。',topic:'ai',tags:['RAG','LLM','Evaluation'],date:'2026-12-06',level:'进阶',related:['embeddings','llm-evaluation','agent-design'],sections:[
+{id:'rag-engineering',title:'RAG 不止于检索：从原型到可用的知识助手',desc:'切分、召回、重排与评估。沿着一条完整的回答链路，理解可靠知识问答的工程细节。',topic:'ai',tags:['RAG','LLM','Evaluation'],date:'2025-11-26',level:'进阶',related:['embeddings','llm-evaluation','agent-design'],sections:[
 {title:'把回答拆成可检查的链路',html:`<p>一个能演示的 RAG 系统很容易搭建，一个能持续信任的系统却需要明确的质量边界。把流程拆成<strong>文档接入、切分、索引、召回、重排、上下文组织、回答生成和引用验证</strong>，每一环都留下可检查的中间结果。</p><p>不要只问“回答对不对”。先问目标文档是否进入索引、正确片段是否被召回、证据是否被截断，以及模型是否忠实于证据。这些问题对应不同的修复路径。</p>`},
 {title:'切分以语义结构为先',html:`<p>优先按标题、段落和代码块切分，保留文章标题、章节路径、源 URL、更新时间和访问权限。块大小没有通用最优值，它取决于文档类型、嵌入模型与查询特点。使用小型标注集比较不同方案，比直接套用固定 token 数更可靠。</p><div class="callout"><b>权限也是检索条件</b>如果索引包含私有文档，权限过滤必须在召回及后续处理阶段可靠执行。答案里的引用不能让读者越过原文的访问边界。</div><p>混合检索可以兼顾精确术语和语义表达。比如“Checkpoint timeout”这样的错误信息，往往需要词法检索提供补充。</p>`},
 {title:'一个带拒答边界的提示模板',code:{lang:'Python · prompt template',text:`def build_prompt(question: str, passages: list[dict]) -> str:
@@ -49,7 +49,7 @@ GROUP BY event_type;`},html:`<p>上面的 SQL 展示的是 Spark SQL 语法，�
 """`},html:`<p>这是提示组织示例，不是完整的事实性或安全保证。系统还需要服务端访问控制、引用校验，以及对检索结果中恶意指令的测试。</p>`},
 {title:'先做评估，再调参数',html:`<p>准备三类问题：可以直接回答、需要多段证据组合，以及知识库中没有答案。分别检查召回命中率、回答事实性、引用准确性与拒答是否合理。同时记录 P50/P95 延迟和单次调用成本。</p><table><thead><tr><th>症状</th><th>先检查</th><th>可能的改进</th></tr></thead><tbody><tr><td>没有证据</td><td>索引完整性</td><td>修复接入与切分</td></tr><tr><td>证据召回不到</td><td>检索结果</td><td>混合召回、查询改写</td></tr><tr><td>有证据但答错</td><td>上下文与生成</td><td>重排、缩短无关上下文</td></tr><tr><td>无依据却自信</td><td>拒答与引用</td><td>补充负例评估</td></tr></tbody></table><p>上线后保留失败样本，定期回归评估。知识助手的价值来自可追踪的证据与持续改进。</p><p>延伸参考：<a href="https://www.anthropic.com/engineering/contextual-retrieval" target="_blank" rel="noopener noreferrer">Contextual Retrieval</a>、<a href="https://docs.llamaindex.ai/" target="_blank" rel="noopener noreferrer">LlamaIndex 文档</a>。</p>`}
 ]},
-{id:'flink-time',title:'Flink 时间语义：把 Watermark 真正讲清楚',desc:'事件时间、乱序与迟到数据之间是什么关系？用一条时间线理解窗口何时触发，以及结果为什么会变化。',topic:'data',tags:['Flink','Streaming'],date:'2026-12-04',level:'基础',related:['lakehouse','data-quality'],sections:[
+{id:'flink-time',title:'Flink 时间语义：把 Watermark 真正讲清楚',desc:'事件时间、乱序与迟到数据之间是什么关系？用一条时间线理解窗口何时触发，以及结果为什么会变化。',topic:'data',tags:['Flink','Streaming'],date:'2024-03-07',level:'基础',related:['lakehouse','data-quality'],sections:[
 {title:'事件发生时间与处理时间',html:`<p>事件时间是业务事件发生的时间，处理时间是算子看到这条事件时的机器时间。网络延迟、重试和分区消费速度会使它们产生偏差。需要重放后得到相同业务窗口结果时，通常应围绕事件时间建模。</p><p>但选择事件时间并不自动保证结果正确。你仍然需要可靠的时间字段、时间戳提取规则，以及明确的迟到处理策略。</p>`},
 {title:'Watermark 表达的是进度判断',html:`<p>可以把 Watermark 理解为系统对事件时间进度的估计。常见的有界乱序策略，会用已观察到的最大时间戳减去乱序容忍量来生成进度信号。它不是“所有更早事件绝对不会再来”的承诺。</p><p>多输入算子的整体进度通常会受到最慢输入影响。一个空闲分区若未被识别为空闲，可能让下游窗口迟迟不触发。</p>`},
 {title:'配置乱序与空闲检测',code:{lang:'Java · Flink DataStream',text:`WatermarkStrategy<Event> strategy =
@@ -62,7 +62,7 @@ DataStream<Event> timed = source
     .assignTimestampsAndWatermarks(strategy);`},html:`<p>Event 是业务自定义类型，时间戳单位应为毫秒；省略了 imports、source 与运行环境。10 秒和 1 分钟只是示意值，需要根据实际延迟分布与分区行为设置。</p>`},
 {title:'迟到数据需要业务决策',html:`<p>窗口触发后仍可能有迟到事件。你可以选择允许一定时间内更新结果、将超期数据送往侧输出，或进入离线补偿流程。不同策略对应不同的结果时效性和复杂度。</p><ul><li>观测事件时间与处理时间差值的分布。</li><li>监控空闲分区和 watermark 延迟。</li><li>用乱序、重复和长时间暂停的输入进行重放测试。</li></ul><p>参考：<a href="https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/" target="_blank" rel="noopener noreferrer">Flink 时间与 Watermark 文档</a>。</p>`}
 ]},
-{id:'agent-design',title:'构建 AI Agent：先设计边界，再谈自主',desc:'工具调用并不等于可靠的 Agent。用清晰的状态、权限和退出条件，为自主执行建立工程约束。',topic:'ai',tags:['Agent','LLM','Architecture'],date:'2026-12-02',level:'进阶',related:['rag-engineering','llm-evaluation','observability'],sections:[
+{id:'agent-design',title:'构建 AI Agent：先设计边界，再谈自主',desc:'工具调用并不等于可靠的 Agent。用清晰的状态、权限和退出条件，为自主执行建立工程约束。',topic:'ai',tags:['Agent','LLM','Architecture'],date:'2025-08-27',level:'进阶',related:['rag-engineering','llm-evaluation','observability'],sections:[
 {title:'先判断是否真的需要 Agent',html:`<p>如果任务步骤固定、输入结构稳定，普通工作流往往更容易测试。Agent 适合需要根据中间反馈动态选择下一步的任务，但这种灵活性也增加了延迟、成本和不确定性。</p><p>先写出任务成功的判定标准，再决定哪些决策交给模型。把“能调用工具”与“能可靠完成任务”分开评估。</p>`},
 {title:'让每次行动都有明确的状态',html:`<p>记录目标、可用工具、当前证据、已执行操作和剩余预算。工具应有结构化输入、清晰的错误类型和可观察的结果。对有副作用的操作设置幂等键、权限边界和必要的确认步骤。</p><div class="callout"><b>明确退出条件</b>除了成功与失败，还需要预算耗尽、缺少必要信息、工具连续失败和需要人工接管这些终止状态。</div>`},
 {title:'一个有界执行循环',code:{lang:'Python · pseudocode',text:`MAX_STEPS = 6
@@ -79,7 +79,7 @@ for step in range(MAX_STEPS):
 return needs_review("已达到步骤预算", state)`},html:`<p>这是架构伪代码。生产实现还应限制 token、总耗时、重试次数与工具成本，并保证预算计数在重试后依然有效。</p>`},
 {title:'评估轨迹，而不只看最终答案',html:`<p>检查工具选择是否合理、参数是否正确、是否重复执行，以及遇到错误后是否能安全退出。用固定任务集比较工作流与 Agent 的成功率和成本，保留可复现的执行轨迹。</p><p>参考：<a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener noreferrer">Building effective agents</a>。</p>`}
 ]},
-{id:'sql-performance',title:'SQL 性能优化：从读懂执行计划开始',desc:'扫描、连接与聚合背后发生了什么？用执行计划定位代价，把优化从经验判断变成可验证的实验。',topic:'data',tags:['SQL','Spark','Performance'],date:'2026-11-28',level:'基础',related:['lakehouse','data-quality'],sections:[
+{id:'sql-performance',title:'SQL 性能优化：从读懂执行计划开始',desc:'扫描、连接与聚合背后发生了什么？用执行计划定位代价，把优化从经验判断变成可验证的实验。',topic:'data',tags:['SQL','Spark','Performance'],date:'2023-04-16',level:'基础',related:['lakehouse','data-quality'],sections:[
 {title:'先固定问题与基线',html:`<p>记录查询、数据快照、集群配置、并发负载以及运行时间。没有可比较的基线，很难知道提速来自 SQL 改动，还是缓存、资源或输入数据发生了变化。</p><p>用多次运行的分布判断变化，分别观察冷缓存与热缓存场景。避免根据一次运行宣布性能提升。</p>`},
 {title:'沿着执行计划找大头',html:`<p>优先查看扫描行数与字节数、过滤是否下推、连接两侧数据量、shuffle 数据量，以及聚合前后的行数变化。大多数优化应从减少不必要的数据工作开始。</p><ul><li>仅选择必要的列，确认列裁剪生效。</li><li>用可下推的谓词缩小扫描范围。</li><li>检查 Join 键的数据分布，定位倾斜。</li><li>确认统计信息与数据现状相符。</li></ul>`},
 {title:'用范围过滤表达时间条件',code:{lang:'SQL · Spark SQL',text:`EXPLAIN FORMATTED
@@ -90,7 +90,7 @@ WHERE event_time >= TIMESTAMP '2026-11-01 00:00:00'
 GROUP BY user_id;`},html:`<p>时间范围条件通常更容易被优化器利用，但实际下推能力由引擎、连接器和表格式决定。看计划中的过滤与扫描指标，才能确认优化是否发生。</p>`},
 {title:'一次只改变一个关键因素',html:`<p>先优化扫描，再处理连接与聚合。每次改动后检查结果一致性，比较扫描量、shuffle 和运行时间。没有证明收益的 Hint 不应长期留在查询里。</p><p>参考：<a href="https://spark.apache.org/docs/latest/sql-performance-tuning.html" target="_blank" rel="noopener noreferrer">Spark SQL Performance Tuning</a>。</p>`}
 ]},
-{id:'embeddings',title:'向量检索入门：Embedding 到底在表达什么',desc:'从相似度、索引到检索评估，建立向量搜索的基本直觉，也认识它不能解决的问题。',topic:'ai',tags:['Embedding','RAG','Vector'],date:'2026-11-25',level:'基础',related:['rag-engineering','llm-evaluation'],sections:[
+{id:'embeddings',title:'向量检索入门：Embedding 到底在表达什么',desc:'从相似度、索引到检索评估，建立向量搜索的基本直觉，也认识它不能解决的问题。',topic:'ai',tags:['Embedding','RAG','Vector'],date:'2025-03-16',level:'基础',related:['rag-engineering','llm-evaluation'],sections:[
 {title:'向量是一种为任务学习的表示',html:`<p>Embedding 把文本映射到一组数值，使特定训练目标下相关的内容更接近。它并不是对文本含义的完整编码，也不能保证数值接近就事实一致。</p><p>选择模型时要考虑语言、领域、文本长度和检索任务。代码、中文技术文档与简短搜索词的表现可能有明显差异。</p>`},
 {title:'距离度量需要和模型一致',html:`<p>常见度量包括点积、余弦相似度和欧氏距离。是否需要向量归一化，应遵循模型及索引的要求。不要把一个模型上的相似度阈值直接迁移到另一个模型。</p>`},
 {title:'一个可检查的余弦计算',code:{lang:'Python · standard library',text:`from math import sqrt
@@ -105,7 +105,7 @@ def cosine(a, b):
     return sum(x * y for x, y in zip(a, b)) / (norm_a * norm_b)`},html:`<p>这个函数适合理解计算过程；大规模检索需要向量化计算或专用索引，并考虑近似检索带来的召回损失。</p>`},
 {title:'用真实问题评价检索',html:`<p>建立包含精确术语、同义表达、跨段问题和无答案问题的小型测试集。先用精确搜索建立质量基线，再比较近似索引的召回和延迟。</p><p>版本号、标识符和错误码等精确信息，适合与词法检索结合。</p>`}
 ]},
-{id:'observability',title:'让数据管道可观测：从日志到业务信号',desc:'任务成功不代表数据正确。把基础设施、任务运行和业务数据三层指标连成一条排障路径。',topic:'engineering',tags:['Observability','Python','DataOps'],date:'2026-11-21',level:'实践',related:['data-quality','agent-design'],sections:[
+{id:'observability',title:'让数据管道可观测：从日志到业务信号',desc:'任务成功不代表数据正确。把基础设施、任务运行和业务数据三层指标连成一条排障路径。',topic:'engineering',tags:['Observability','Python','DataOps'],date:'2024-12-15',level:'实践',related:['data-quality','agent-design'],sections:[
 {title:'从读者真正关心的问题出发',html:`<p>数据使用者关心的是“今天的数据是否完整且足够新”。CPU、内存与任务成功率能够辅助解释问题，但不能代替业务结果。把用户视角的服务目标放在监控入口。</p>`},
 {title:'建立三层信号',html:`<ul><li><strong>基础设施：</strong>资源饱和度、网络与存储错误。</li><li><strong>任务执行：</strong>成功率、耗时、重试次数和积压。</li><li><strong>数据信号：</strong>新鲜度、完整度、重复率和关键字段分布。</li></ul><p>为每次运行生成 run_id，让日志、任务元数据和数据质量报告共享标识，降低跨系统排障的成本。</p>`},
 {title:'结构化日志保留关联上下文',code:{lang:'Python · standard library',text:`import json
@@ -122,7 +122,7 @@ logging.info(json.dumps({
 }, ensure_ascii=False))`},html:`<p>这些数值是格式示例。上线时从实际测量中读取，避免在日志中写入原始个人信息、访问凭据或完整业务负载。</p>`},
 {title:'让告警对应明确动作',html:`<p>每条告警都应描述影响、责任人和初步处理步骤。对短时抖动设置合理窗口，对持续违反服务目标的问题再升级。</p><p>参考：<a href="https://opentelemetry.io/docs/" target="_blank" rel="noopener noreferrer">OpenTelemetry 文档</a>。</p>`}
 ]},
-{id:'llm-evaluation',title:'LLM 应用评估：建立你的第一套回归集',desc:'把“感觉回答更好了”转化为可以追踪的改进，兼顾正确性、拒答、延迟与成本。',topic:'ai',tags:['Evaluation','LLM','Testing'],date:'2026-11-18',level:'实践',related:['rag-engineering','agent-design','embeddings'],sections:[
+{id:'llm-evaluation',title:'LLM 应用评估：建立你的第一套回归集',desc:'把“感觉回答更好了”转化为可以追踪的改进，兼顾正确性、拒答、延迟与成本。',topic:'ai',tags:['Evaluation','LLM','Testing'],date:'2026-04-22',level:'实践',related:['rag-engineering','agent-design','embeddings'],sections:[
 {title:'评估应代表真实使用',html:`<p>从真实任务抽样，而不只挑选容易成功的案例。覆盖常见任务、复杂边界、知识缺失和恶意输入，把训练或调参样本与最终验收样本分开。</p>`},
 {title:'把质量拆成独立维度',html:`<p>回答正确性、依据充分性、格式合规和工具执行正确性应分别记录。一个综合分数会掩盖问题来自哪里。同时记录延迟与调用成本。</p><div class="callout"><b>模型评分需要校准</b>LLM-as-a-judge 适合辅助扩展评估，但会有偏差。用人工标注样本验证评分与任务目标是否一致。</div>`},
 {title:'先定义一份小而明确的样本',code:{lang:'JSON · evaluation case',text:`{
@@ -137,7 +137,7 @@ logging.info(json.dumps({
 }`},html:`<p>验收时允许合理的语言改写，不要把字面相同当成事实正确。关键术语和引用可用确定性规则检查，复杂语义交给人工或经校准的评分器。</p>`},
 {title:'每次变更都保留可比较记录',html:`<p>把模型、提示词、检索参数、代码提交和评估集版本一起归档。检查总体指标，也查看失败样本和子群表现。对于存在随机性的系统，可重复采样后报告波动范围。</p><p>评估集应该持续增长，但变更需要可追踪，这样历史结果才有解释空间。</p>`}
 ]},
-{id:'data-quality',title:'数据质量不是一句断言：建立可执行的数据契约',desc:'从字段类型到新鲜度约束，把生产者与消费者之间的假设写成可检查、可追踪的契约。',topic:'data',tags:['DataOps','SQL','Quality'],date:'2026-11-14',level:'实践',related:['lakehouse','observability','sql-performance'],sections:[
+{id:'data-quality',title:'数据质量不是一句断言：建立可执行的数据契约',desc:'从字段类型到新鲜度约束，把生产者与消费者之间的假设写成可检查、可追踪的契约。',topic:'data',tags:['DataOps','SQL','Quality'],date:'2023-11-12',level:'实践',related:['lakehouse','observability','sql-performance'],sections:[
 {title:'把隐含假设写出来',html:`<p>消费方通常假设主键唯一、关键字段非空、数据按时到达。生产方可能从未明确承诺过这些条件。数据契约首先是一份双方理解一致的接口说明，其次才是自动化检查。</p>`},
 {title:'从最关键的约束开始',html:`<p>为数据集记录拥有者、schema、更新频率、唯一性约束和变更规则。区分必须阻断发布的问题与只需要观察的趋势变化，避免任何波动都让管道停摆。</p><ul><li>结构约束：列名、类型、可空性。</li><li>内容约束：唯一性、枚举和数值范围。</li><li>时间约束：新鲜度和分区完整性。</li><li>变更约束：兼容性、通知与迁移窗口。</li></ul>`},
 {title:'一个最小检查查询',code:{lang:'SQL',text:`SELECT
@@ -149,7 +149,7 @@ FROM analytics.events
 WHERE event_date = '2026-11-14';`},html:`<p>重复值检查可能代价较高；大表上应结合分区、增量或近似策略，但近似结果不能未经说明就替代严格约束。新鲜度需要考虑业务时区与源系统的正常空闲期。</p>`},
 {title:'设计失败后的行动',html:`<p>检查失败时保留输入分区、运行标识和指标，通知明确的责任人。根据严重程度决定阻断、隔离或降级。修复后回填数据，用回归检查确认下游恢复。</p>`}
 ]},
-{id:'reproducible',title:'可复现的技术分享：让代码离开你的电脑也能运行',desc:'记录依赖、数据、配置与验证步骤，让一篇文章成为读者真正能带走的工程资产。',topic:'engineering',tags:['Python','Testing','Workflow'],date:'2026-11-10',level:'基础',related:['observability','learning-system'],sections:[
+{id:'reproducible',title:'可复现的技术分享：让代码离开你的电脑也能运行',desc:'记录依赖、数据、配置与验证步骤，让一篇文章成为读者真正能带走的工程资产。',topic:'engineering',tags:['Python','Testing','Workflow'],date:'2023-04-28',level:'基础',related:['observability','learning-system'],sections:[
 {title:'复现是一种对读者的体贴',html:`<p>“在我的电脑上能运行”不足以支撑技术分享。读者需要知道使用哪个运行时、安装哪些依赖、准备什么数据，以及如何判断结果符合预期。</p><p>最小示例应尽量自包含，同时诚实地标注被省略的生产能力。</p>`},
 {title:'为示例建立一份说明',html:`<ul><li>运行时与依赖的精确版本。</li><li>最小输入数据及其来源和许可。</li><li>必要配置的示例值，避免包含真实凭据。</li><li>启动命令、验证命令和预期输出。</li><li>已知限制以及与生产环境的差异。</li></ul>`},
 {title:'用新环境验证最小流程',code:{lang:'Shell · example project',text:`python3 -m venv .venv
@@ -159,13 +159,13 @@ python examples/run.py --input fixtures/events.json
 python -m unittest discover -s tests`},html:`<p>这是示例项目说明格式；本网站本身无需执行这些安装命令。发布文章前，用全新环境按说明走一遍，把隐含依赖暴露出来。</p>`},
 {title:'把复现测试接入维护流程',html:`<p>在持续集成中检查示例能够启动、核心输出正确、外链仍有效。对依赖外部服务的示例区分离线测试与集成测试，记录最近一次验证的日期与环境。</p>`}
 ]},
-{id:'learning-system',title:'从收藏到理解：建立一个会生长的知识系统',desc:'让知识不止停留在书签里。通过问题、关联与实践，把零散输入转化为自己的理解。',topic:'notes',tags:['Learning','Knowledge'],date:'2026-11-06',level:'随笔',related:['writing-public','reproducible'],sections:[
+{id:'learning-system',title:'从收藏到理解：建立一个会生长的知识系统',desc:'让知识不止停留在书签里。通过问题、关联与实践，把零散输入转化为自己的理解。',topic:'notes',tags:['Learning','Knowledge'],date:'2023-01-28',level:'随笔',related:['writing-public','reproducible'],sections:[
 {title:'知识库应该回答问题',html:`<p>按来源堆放资料很容易，按自己遇到的问题组织理解更有价值。读完文章后，用自己的话写出它解决什么问题、依赖哪些前提，以及适用边界。</p>`},
 {title:'用连接代替过度分类',html:`<p>一条笔记可以同时连接到性能、分布式系统和数据建模。双向链接允许从不同方向重新进入同一个概念。分类提供入口，关联支持探索，两者不需要互相替代。</p><div class="callout"><b>一条实用的记录模板</b>问题是什么 → 我的解释 → 最小例子 → 哪些情况不适用 → 参考与关联。</div>`},
 {title:'让复习发生在实践中',html:`<p>当笔记能够帮助解决真实问题时，它才开始成为知识。为重要主题写小实验、解释给别人听，或回头修订旧文章，比重复整理标签更能暴露理解中的空白。</p>`},
 {title:'允许知识保持未完成',html:`<p>标注哪些结论经过验证、哪些只是推测。随着认识变化保留修订记录，不必把每一篇笔记包装成最终答案。知识花园的价值来自持续生长。</p>`}
 ]},
-{id:'writing-public',title:'为什么我选择公开记录学习过程',desc:'把工程实践里的问题、选择与失败写下来，让知识在交流中逐渐变得清晰。',topic:'notes',tags:['Writing','Learning'],date:'2026-11-01',level:'随笔',related:['learning-system','reproducible'],sections:[
+{id:'writing-public',title:'为什么我选择公开记录学习过程',desc:'把工程实践里的问题、选择与失败写下来，让知识在交流中逐渐变得清晰。',topic:'notes',tags:['Writing','Learning'],date:'2023-01-08',level:'随笔',related:['learning-system','reproducible'],sections:[
 {title:'写作帮助看见理解的缺口',html:`<p>能够使用一个工具，不等于能够解释它。尝试写清一个概念时，模糊的直觉会变成具体的问题：为什么这样设计？还有哪些选择？这个结论在哪些情况下失效？</p>`},
 {title:'记录选择背后的约束',html:`<p>技术方案脱离约束后很容易变成口号。一篇值得反复阅读的实践记录，应交代数据规模、团队能力、时间与成本，以及最终为什么接受某些取舍。</p>`},
 {title:'分享失败也分享验证方法',html:`<p>错误结论本身并不可怕，缺少证据和修正机制才会让知识失去可信度。保留失败实验、说明已知限制，能够让后来的读者少走一些弯路。</p>`},
