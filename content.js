@@ -230,9 +230,7 @@ window.PATHS.unshift(...[
       "post-9a452b4a-0b90-4f78-acce-1c1646910eee",
       "post-a89d2b52-56ec-4f94-8e08-ad1e3402a380",
       "post-38e36df8-97db-4159-b263-aabcc484ba65",
-      "post-f0200805-f800-468d-8377-b89bf85ecfbf",
-      "post-50d1cb0c-daf8-4e1b-add1-a2085859b56d",
-      "post-5ad89301-51c7-499d-8286-36e60241cf52"
+      "post-f0200805-f800-468d-8377-b89bf85ecfbf"
     ]
   },
   {
@@ -268,8 +266,7 @@ window.PATHS.unshift(...[
       "post-96d6af11-6314-4c4d-9ab7-f925978ac7e2",
       "post-0285ee2b-223d-4e6e-9041-60ed087ddc89",
       "post-f99281e5-054b-4eb1-9bf9-dee57d7db5b2",
-      "post-140f404e-460a-49ee-903e-4e47d5e3ba79",
-      "post-07fb6a6d-bf98-41e5-a776-6828548f1419"
+      "post-140f404e-460a-49ee-903e-4e47d5e3ba79"
     ]
   },
   {
